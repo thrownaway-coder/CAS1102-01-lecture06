@@ -5,6 +5,24 @@ int main() {
     int* pointerArray[24] = {};
     int n = 24;
 
+    for (int i = 0; i < n; ++i) {
+        int rank = codeArray[i];
+        int pointerArrayIndex = rank - 1; // 0-based index for pointerArray (0 to n-1)
+        pointerArray[pointerArrayIndex] = &codeArray[i + n];
+    }
+    std::cout << "The secret code is: ";
+    for (int i = 0; i < n; ++i) {
+        // pointerArray[i] now points to the ASCII value that corresponds to rank (i+1).
+        // The data is an integer ASCII value, so we dereference the pointer: *pointerArray[i]
+        // We then cast the integer to a character to print the secret code.
+        std::cout << (char)*pointerArray[i];
+    }
+    
+    std::cout << std::endl;
+
+    return 0;
+    
+
     // TODO: Implement the main function to print out secret code from codeArray using pointerArray.
 
     //  1) Build an index map:
